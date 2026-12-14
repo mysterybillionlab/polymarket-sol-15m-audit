@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# données et sorties (retéléchargeables ; peuvent contenir des identifiants de portefeuilles)
+data_*/
+results/
+archives/
+*.csv
+*.json.gz
+*.npz
+*.log
+
+# notes personnelles et secrets
+CLAUDE.md
+.claude/
+.env

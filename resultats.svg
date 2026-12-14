@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img"
+ aria-label="Gain moyen par pari des pistes testées, avec intervalle de confiance à 95 % : aucune n'est confirmée.">
+<style>
+ text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+ .bg { fill: #fcfcfb; }
+ .title { font-size: 20px; font-weight: 600; fill: #0b0b0b; }
+ .grp { font-weight: 600; fill: #0b0b0b; }
+ .lab, .val { fill: #0b0b0b; }
+ .val { font-variant-numeric: tabular-nums; }
+ .muted { fill: #52514e; }
+ .tick { font-size: 12px; }
+ .grid { stroke: #e6e5e1; stroke-width: 1; }
+ .zero { stroke: #52514e; stroke-width: 1.5; }
+ .w-check { stroke: #2a78d6; stroke-width: 2; stroke-linecap: round; }
+ .d-check { fill: #2a78d6; stroke: #fcfcfb; stroke-width: 2; }
+ .w-first { stroke: #8a8984; stroke-width: 2; stroke-linecap: round; }
+ .d-first { fill: #fcfcfb; stroke: #8a8984; stroke-width: 2.5; }
+ @media (prefers-color-scheme: dark) {
+  .bg { fill: #1a1a19; }
+  .title, .grp, .lab, .val { fill: #ffffff; }
+  .muted { fill: #c3c2b7; }
+  .grid { stroke: #33332f; }
+  .zero { stroke: #c3c2b7; }
+  .w-check { stroke: #3987e5; }
+  .d-check { fill: #3987e5; stroke: #1a1a19; }
+  .d-first { fill: #1a1a19; }
+ }
+</style>
+<rect class="bg" width="960" height="482"/>
+<text class="title" x="24" y="34">Polymarket « SOL Up/Down » : aucune piste confirmée à ce jour</text>
+<text class="muted" x="24" y="56">Gain moyen par pari, en cents, avec intervalle de confiance à 95 %. Un intervalle qui touche 0 ne prouve rien.</text>
+<circle class="d-first" cx="30" cy="84" r="6"/><text class="muted" x="44" y="88">première mesure, encourageante</text>
+<circle class="d-check" cx="270" cy="84" r="6"/><text class="muted" x="284" y="88">vérification, ou test direct</text>
+<line class="grid" x1="438.6" x2="438.6" y1="112" y2="416"/>
+<text class="muted tick" x="438.6" y="436" text-anchor="middle">−10</text>
+<line class="grid" x1="497.1" x2="497.1" y1="112" y2="416"/>
+<text class="muted tick" x="497.1" y="436" text-anchor="middle">−5</text>
+<line class="zero" x1="555.7" x2="555.7" y1="112" y2="416"/>
+<text class="muted tick" x="555.7" y="436" text-anchor="middle">0</text>
+<line class="grid" x1="614.3" x2="614.3" y1="112" y2="416"/>
+<text class="muted tick" x="614.3" y="436" text-anchor="middle">+5</text>
+<line class="grid" x1="672.9" x2="672.9" y1="112" y2="416"/>
+<text class="muted tick" x="672.9" y="436" text-anchor="middle">+10</text>
+<line class="grid" x1="731.4" x2="731.4" y1="112" y2="416"/>
+<text class="muted tick" x="731.4" y="436" text-anchor="middle">+15</text>
+<text class="grp" x="24" y="126">Acheter le favori à la 14e minute</text>
+<text class="lab" x="40" y="160">Semaine qui a servi à choisir les seuils<tspan class="muted">  (n=84)</tspan></text>
+<line class="w-first" x1="600.3" x2="745.8" y1="156" y2="156"/>
+<circle class="d-first" cx="678.6" cy="156" r="6"/>
+<text class="val" x="936" y="160" text-anchor="end">+10,5 c <tspan class="muted">[+3,8 ; +16,2]</tspan></text>
+<text class="lab" x="40" y="190">Même règle sur BTC et ETH, 2 c de spread<tspan class="muted">  (n=166)</tspan></text>
+<line class="w-check" x1="414.0" x2="565.1" y1="186" y2="186"/>
+<circle class="d-check" cx="491.3" cy="186" r="6"/>
+<text class="val" x="936" y="190" text-anchor="end">−5,5 c <tspan class="muted">[−12,1 ; +0,8]</tspan></text>
+<text class="grp" x="24" y="230">Ordre limite à 90-95 c, dernière minute</text>
+<text class="lab" x="40" y="264">Deux premières semaines<tspan class="muted">  (n=177)</tspan></text>
+<line class="w-first" x1="563.8" x2="640.2" y1="260" y2="260"/>
+<circle class="d-first" cx="602.0" cy="260" r="6"/>
+<text class="val" x="936" y="264" text-anchor="end">+4,0 c <tspan class="muted">[+0,7 ; +7,2]</tspan></text>
+<text class="lab" x="40" y="294">Semaine jamais utilisée<tspan class="muted">  (n=69)</tspan></text>
+<line class="w-check" x1="524.3" x2="637.6" y1="290" y2="290"/>
+<circle class="d-check" cx="580.9" cy="290" r="6"/>
+<text class="val" x="936" y="294" text-anchor="end">+2,1 c <tspan class="muted">[−2,7 ; +7,0]</tspan></text>
+<text class="grp" x="24" y="334">Autres pistes</text>
+<text class="lab" x="40" y="368">Acheter les deux côtés quand ils sont bas<tspan class="muted"></tspan></text>
+<line class="w-check" x1="553.3" x2="580.2" y1="364" y2="364"/>
+<circle class="d-check" cx="566.7" cy="364" r="6"/>
+<text class="val" x="936" y="368" text-anchor="end">+0,9 c <tspan class="muted">[−0,2 ; +2,1]</tspan></text>
+<text class="lab" x="40" y="398">Parier contre le créneau précédent<tspan class="muted">  (n=1159)</tspan></text>
+<line class="w-check" x1="527.0" x2="594.3" y1="394" y2="394"/>
+<circle class="d-check" cx="560.6" cy="394" r="6"/>
+<text class="val" x="936" y="398" text-anchor="end">+0,4 c <tspan class="muted">[−2,5 ; +3,3]</tspan></text>
+<text class="muted tick" x="24" y="466">Simulation sans ordre réel, marchés SOL 15 minutes sauf mention. Frais takers déduits quand ils s'appliquent. Données au 14/12/2026.</text>
+</svg>
