@@ -9,8 +9,9 @@ Aucun ordre réel n'a été passé. Ce dépôt n'est pas un conseil d'investisse
 
 ![Gain moyen par pari des pistes testées : aucune n'est confirmée](resultats.svg)
 
-Ce qu'il faut en retenir : deux pistes semblaient gagnantes à la première mesure. Ni l'une ni l'autre n'a tenu à la
-vérification.
+Ce qu'il faut en retenir : trois pistes semblaient gagnantes à la première mesure. Aucune n'a tenu à la vérification.
+La troisième passait même sa période de confirmation : le biais était dans la construction de l'échantillon
+([détail](resultat_calibration_2026-12-15.md)).
 
 ## La question
 
@@ -49,6 +50,7 @@ dépôt. Leur antériorité ne peut donc pas être vérifiée par l'historique g
 | Maker à 0,90-0,95 dans la dernière minute | +4,0 c [+0,7 ; +7,2], puis +2,1 c [-2,7 ; +7,0] sur une semaine neuve | non confirmé |
 | Acheter à 95 c ou à 5 c, SOL 15 min (3 semaines) | aucune des 12 cases retenue | non |
 | Acheter à 95 c ou à 5 c, SOL 5 min (7 jours) | aucune des 10 cases retenue | non |
+| Calibration par catégorie : côtés à 0,10-0,30 la veille (2 cases sur 57) | +3,2 c, et +7,9 c en météo, sur la période de confirmation | artefact : le filtre utilisait le volume final ; sans lui, prix 0,200 et fréquence de gain 0,200 |
 
 Observations annexes :
 
@@ -64,10 +66,11 @@ Observations annexes :
 | Favori à 14 min, hors échantillon (créneaux après le 14/12/2026 03:00 UTC) | 150 trades ; borne basse > 0 avec 2 c de spread | voir ci-dessous |
 | Favori en ordre maker | 150 ordres virtuels exécutés | `regle_maker_2026-12-14.md` |
 | Arbitrage entre les marchés 5 min et 15 min | 7 jours de collecte, au moins 30 occasions exécutables | `regle_arbitrage_5m_15m_2026-12-14.md` |
-| Où les prix sont-ils faux ? Calibration par catégorie sur des milliers de marchés terminés, hors crypto à très court terme | borne basse > 0 sur une période de découverte, puis sur une période de confirmation | `regle_calibration_2026-12-15.md` |
+| Côtés à 0,10-0,30 la veille, en temps réel, avec le volume et le prix vendeur connus au moment du pari | 900 paris résolus (250 en météo) sur au moins 7 jours ; borne basse > 0 | `regle_calibration_temps_reel_2026-12-15.md` |
 | Les récompenses de liquidité paient-elles plus que les pertes ? (simulation, 120 marchés) | 5 jours complets d'enregistrement | `regle_recompenses_2026-12-15.md` |
 
-Les deux dernières règles ont été publiées avant tout calcul de résultat.
+Les règles de calibration historique et des récompenses ont été publiées avant tout calcul de résultat. Celle du test
+en temps réel a été écrite avant toute observation.
 
 Règle du test principal, fixée d'avance : acheter le côté favori à t = 14 min si son prix est dans [0,65 ; 0,92], frais
 `0,01 × p × (1-p)`. La piste est abandonnée si, à environ 150 trades, la borne basse de l'IC95 avec 2 c de spread ne
@@ -98,6 +101,8 @@ prix ne remonte qu'à environ 7 jours.
 | `python download_5m.py` | marchés 5 min (lance `extremes.py 5m`) |
 | `python taker_signal.py`, `python taker_signal_ms.py` | le meilleur taker réagit-il à Binance ? |
 | `python calibration_marches.py all` | calibration des prix par catégorie (long, reprend après une coupure) |
+| `python calibration_diag_volume.py` | contrôle du biais lié au filtre de volume (après la commande précédente) |
+| `python calibration_temps_reel.py record` puis `python calibration_temps_reel.py analyze` | le même pari, en temps réel |
 | `python recorder_recompenses.py` | enregistre les carnets des marchés récompensés (script d'analyse à venir) |
 
 Les adresses de portefeuilles sont remplacées par une empreinte dans les fichiers écrits. C'est une pseudonymisation,
