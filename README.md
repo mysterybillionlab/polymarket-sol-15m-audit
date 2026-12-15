@@ -7,7 +7,7 @@
 **Answer as of 2026-12-15: no exploitable edge has been demonstrated.** Five tests are still running.
 No real orders have been placed. This repository is not investment advice.
 
-![Mean return per bet across tested hypotheses: none confirmed](results.svg)
+![Mean return per bet across tested hypotheses: none confirmed](results.png)
 
 Key takeaway: three hypotheses initially appeared profitable on first measurement. None held up upon verification. The third even passed its out-of-sample confirmation window before a sample-construction bias was uncovered ([details](resultat_calibration_2026-12-15.md)).
 
