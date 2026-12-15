@@ -4,7 +4,7 @@
 against Binance prices. Fees and spread are accounted for, rules are frozen in files before computing, and no tradable
 edge has been confirmed so far. Some tests are still running.*
 
-**Réponse au 14/12/2026 : aucun avantage exploitable n'a été démontré.** Trois tests sont encore en cours.
+**Réponse au 15/12/2026 : aucun avantage exploitable n'a été démontré.** Cinq tests sont encore en cours.
 Aucun ordre réel n'a été passé. Ce dépôt n'est pas un conseil d'investissement.
 
 ![Gain moyen par pari des pistes testées : aucune n'est confirmée](resultats.svg)
@@ -64,6 +64,10 @@ Observations annexes :
 | Favori à 14 min, hors échantillon (créneaux après le 14/12/2026 03:00 UTC) | 150 trades ; borne basse > 0 avec 2 c de spread | voir ci-dessous |
 | Favori en ordre maker | 150 ordres virtuels exécutés | `regle_maker_2026-12-14.md` |
 | Arbitrage entre les marchés 5 min et 15 min | 7 jours de collecte, au moins 30 occasions exécutables | `regle_arbitrage_5m_15m_2026-12-14.md` |
+| Où les prix sont-ils faux ? Calibration par catégorie sur des milliers de marchés terminés, hors crypto à très court terme | borne basse > 0 sur une période de découverte, puis sur une période de confirmation | `regle_calibration_2026-12-15.md` |
+| Les récompenses de liquidité paient-elles plus que les pertes ? (simulation, 120 marchés) | 5 jours complets d'enregistrement | `regle_recompenses_2026-12-15.md` |
+
+Les deux dernières règles ont été publiées avant tout calcul de résultat.
 
 Règle du test principal, fixée d'avance : acheter le côté favori à t = 14 min si son prix est dans [0,65 ; 0,92], frais
 `0,01 × p × (1-p)`. La piste est abandonnée si, à environ 150 trades, la borne basse de l'IC95 avec 2 c de spread ne
@@ -93,6 +97,8 @@ prix ne remonte qu'à environ 7 jours.
 | `python maker_taker.py`, `python big_winners.py`, `python recettes_twitter.py`, `python reversal.py`, `python extremes.py 15m` | calculs locaux sur ces semaines |
 | `python download_5m.py` | marchés 5 min (lance `extremes.py 5m`) |
 | `python taker_signal.py`, `python taker_signal_ms.py` | le meilleur taker réagit-il à Binance ? |
+| `python calibration_marches.py all` | calibration des prix par catégorie (long, reprend après une coupure) |
+| `python recorder_recompenses.py` | enregistre les carnets des marchés récompensés (script d'analyse à venir) |
 
 Les adresses de portefeuilles sont remplacées par une empreinte dans les fichiers écrits. C'est une pseudonymisation,
 pas un anonymat : les données d'origine sont publiques sur la blockchain.
