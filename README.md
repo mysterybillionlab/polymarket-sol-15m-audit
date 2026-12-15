@@ -4,7 +4,7 @@
 
 *A pre-registered, paper-only audit of Polymarket's 15-minute (and 5-minute) SOL "Up/Down" markets against Binance prices. Fees and spread are accounted for, rules are frozen in files before computing, and no tradable edge has been confirmed so far. Some tests are still running.*
 
-**Answer as of 2026-12-15: no exploitable edge has been demonstrated.** Five tests are still running.
+**Answer as of 2026-12-15: no exploitable edge has been demonstrated.** Several tests are still running.
 No real orders have been placed. This repository is not investment advice.
 
 ![Mean return per bet across tested hypotheses: none confirmed](Code_Generated_Image.png)
@@ -34,6 +34,10 @@ Known limitation: the pre-registration rules for completed tests were written an
 | Does Binance (60s TWAP) predict official settlement? | 662/672 (98.5%) | yes, almost always |
 | Buy the favorite at 14 min, calibration week | n=84, +10.5c [+3.8; +16.2] | biased: thresholds were selected on this sample |
 | Same rule on BTC and ETH (2c spread) | n=166, -5.5c [-12.1; +0.8] | failed to replicate |
+| Same rule on SOL, 67 days before the calibration week (14-min price rebuilt from individual trades) | n=844, +1.1c, CI lower bound -1.3c | unconfirmed: lead abandoned ([details](resultat_favori_historique_2026-12-15.md)) |
+| Public weather forecasts vs. prices of "highest temperature" markets (51 days, 1,147 bets) | -5.0c, CI lower bound -7.7c | losing: abandoned ([details](resultat_meteo_backtest_2026-12-15.md)) |
+| Favorite via passive (maker) order at 14 min, order book rebuilt from trades (67 days) | 145 fills, -14.4c, CI lower bound -22c | losing (adverse selection): abandoned ([details](resultat_maker_historique_2026-12-15.md)) |
+| Arbitrage between SOL 5-min and 15-min markets, real trade prices (67 days) | 34 opportunities, +$0.44 per pair, CI lower bound +$0.27 | criterion met, but about $1.5/day at best and the two legs are not simulated: awaiting the live test ([details](resultat_arbitrage_historique_2026-12-15.md)) |
 | Polymarket reaction lag to a Binance price jump | median 86 ms (61 jumps) | too short to exploit from a standard PC |
 | Top wallets over 4 days, tracked over next 3 days | 5 out of 10 still profitable | not demonstrated |
 | Strategy archetypes, out-of-sample | no archetype with CI lower bound > 0 | not demonstrated |
@@ -56,15 +60,16 @@ Additional observations:
 
 | Test | Stopping / Decision Criterion | Rule File |
 |---|---|---|
-| Favorite at 14 min, out-of-sample (slots after 2026-12-14 03:00 UTC) | 150 trades; CI lower bound > 0 after 2c spread | see below |
+| Favorite at 14 min, out-of-sample (slots after 2026-12-14 03:00 UTC) | 450 trades (150 initially, raised on 2026-12-15 when 12 trades had been observed); CI lower bound > 0 after 2c spread | see below. The historical test of 2026-12-15 is negative: this live test no longer decides anything |
 | Favorite via maker limit order | 150 simulated maker fills | `regle_maker_2026-12-14.md` |
 | Cross-horizon arbitrage between 5-min and 15-min markets | 7 days of live collection, at least 30 executable opportunities | `regle_arbitrage_5m_15m_2026-12-14.md` |
 | Sides priced at 0.10–0.30 at T-1d, live, using volume and ask known at bet time | 900 resolved bets (250 in weather) over at least 7 days; CI lower bound > 0 | `regle_calibration_temps_reel_2026-12-15.md` |
 | Do liquidity rewards outweigh adverse selection losses? (simulation, 120 markets) | 5 full days of order-book recording | `regle_recompenses_2026-12-15.md` |
+| Public ensemble weather forecasts vs. "highest temperature" markets, live (parameters fitted once, from 2026-12-21) | 250 bets over at least 8 dates; CI lower bound > 0 and both halves positive | `regle_meteo_2026-12-15.md` |
 
 The pre-registration rules for historical calibration and liquidity rewards were published prior to any result computation. The live calibration rule was written before any observation was collected.
 
-Pre-registered rule for the primary test: buy the favored side at `t = 14 min` if its price lies in `[0.65; 0.92]`, with fee `0.01 × p × (1 - p)`. The hypothesis is rejected if, around 150 trades, the lower bound of the 95% CI after a 2c spread fails to remain above 0.
+Pre-registered rule for the primary test: buy the favored side at `t = 14 min` if its price lies in `[0.65; 0.92]`, with fee `0.01 × p × (1 - p)`. The hypothesis is rejected if, around 450 trades, the lower bound of the 95% CI after a 2c spread fails to remain above 0. The threshold was 150 trades originally. It was raised on 2026-12-15, when only 12 out-of-sample trades had been observed: 150 trades only detect a net gain of about 5c, whereas 450 detect gains from 3–4c.
 
 ## Not Yet Tested
 
@@ -90,6 +95,10 @@ Python 3.12, `pip install -r requirements.txt`. Run commands from the repository
 | `python calibration_marches.py all` | Price calibration by category (resumable after interruption) |
 | `python calibration_diag_volume.py` | Post-hoc diagnostic on volume-filter selection bias (run after previous command) |
 | `python calibration_temps_reel.py record` then `python calibration_temps_reel.py analyze` | Live forward-test of the calibration bet |
+| `python favori_historique.py download` then `python favori_historique.py analyze` | SOL 15-min favorite rule on historical individual trades |
+| `python historique_maker_arbitrage.py download`, then `... maker` and `... arbitrage` | Maker and 5-min/15-min arbitrage rules on historical trades (order book rebuilt from trades) |
+| `python meteo_backtest.py download` then `python meteo_backtest.py analyze` | Weather: past forecasts vs. past market prices |
+| `python meteo_temps_reel.py record` (then `fit` from 2026-12-21, then `analyze`) | Weather: the same test live (Open-Meteo forecasts, CC BY 4.0) |
 | `python recorder_recompenses.py` | Records order books on liquidity-reward markets (analysis script upcoming) |
 
 Wallet addresses are replaced with a cryptographic hash in written outputs. This provides pseudonymization rather than true anonymity, as underlying transactions remain public on-chain.

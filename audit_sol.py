@@ -210,7 +210,8 @@ def evaluate(p_fair, p_mkt, up_won, coeff, thr):
 # --------------------------------------------------------------------------- historique cumulatif
 TRAIN_END_TS = 1797217200       # 2026-12-14 03:00 UTC : fin de la semaine ayant servi à choisir la bande ci-dessous
 FAV_BAND = (0.65, 0.92)         # bande de prix du favori, FIGÉE avant le test hors échantillon
-TARGET_TRADES = 150             # ~ de quoi détecter un edge de 5 c à 2 écarts-types (écart-type ~0.3 par trade)
+TARGET_TRADES = 450             # relevé de 150 à 450 le 15/12/2026 (à 12 trades hors échantillon) : détecte un gain net de 3-4 c
+                                # (écart-type ~0.3 par trade ; avec 150 trades seul un gain net d'environ 5 c serait visible)
 
 
 def merge_history(rows, path):

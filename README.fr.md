@@ -4,7 +4,7 @@
 against Binance prices. Fees and spread are accounted for, rules are frozen in files before computing, and no tradable
 edge has been confirmed so far. Some tests are still running.*
 
-**Réponse au 15/12/2026 : aucun avantage exploitable n'a été démontré.** Cinq tests sont encore en cours.
+**Réponse au 15/12/2026 : aucun avantage exploitable n'a été démontré.** Plusieurs tests sont encore en cours.
 Aucun ordre réel n'a été passé. Ce dépôt n'est pas un conseil d'investissement.
 
 ![Gain moyen par pari des pistes testées : aucune n'est confirmée](resultats.svg)
@@ -39,6 +39,10 @@ dépôt. Leur antériorité ne peut donc pas être vérifiée par l'historique g
 | Binance (moyenne 60 s) prédit-il la résolution officielle ? | 662/672 (98,5 %) | oui, presque toujours |
 | Acheter le favori à 14 min, semaine de réglage | n=84, +10,5 c [+3,8 ; +16,2] | biaisé : les seuils ont été choisis sur ces données |
 | Même règle sur BTC et ETH (2 c de spread) | n=166, -5,5 c [-12,1 ; +0,8] | pas répliqué |
+| Même règle sur SOL, 67 jours avant la semaine de réglage (prix à 14 min reconstruit à partir des échanges) | n=844, +1,1 c, borne basse -1,3 c | non confirmé : piste abandonnée ([détail](resultat_favori_historique_2026-12-15.md)) |
+| Prévisions météo publiques contre prix des marchés « température maximale » (51 jours, 1 147 paris) | -5,0 c, borne basse -7,7 c | perdant : abandon ([détail](resultat_meteo_backtest_2026-12-15.md)) |
+| Favori en ordre passif (maker) à 14 min, carnet reconstruit à partir des échanges (67 jours) | 145 exécutions, -14,4 c, borne basse -22 c | perdant (sélection adverse) : abandon ([détail](resultat_maker_historique_2026-12-15.md)) |
+| Arbitrage entre marchés 5 min et 15 min SOL, prix d'échanges réels (67 jours) | 34 occasions, +0,44 $ par paire, borne basse +0,27 $ | critère rempli mais environ 1,5 $ par jour au mieux et jambes non simulées : en attente du test en direct ([détail](resultat_arbitrage_historique_2026-12-15.md)) |
 | Délai de réaction de Polymarket à un saut Binance | médiane 86 ms (61 sauts) | trop court pour être exploité depuis un PC |
 | Meilleurs portefeuilles sur 4 jours, suivis 3 jours | 5 sur 10 encore gagnants | pas démontré |
 | Types de stratégie, hors échantillon | aucun type avec un intervalle au-dessus de 0 | pas démontré |
@@ -63,18 +67,20 @@ Observations annexes :
 
 | Test | Condition pour conclure | Règle |
 |---|---|---|
-| Favori à 14 min, hors échantillon (créneaux après le 14/12/2026 03:00 UTC) | 150 trades ; borne basse > 0 avec 2 c de spread | voir ci-dessous |
+| Favori à 14 min, hors échantillon (créneaux après le 14/12/2026 03:00 UTC) | 450 trades (150 au départ, relevé le 15/12/2026 à 12 trades observés) ; borne basse > 0 avec 2 c de spread | voir ci-dessous. Le test historique du 15/12 est négatif : ce test en direct ne décide plus rien |
 | Favori en ordre maker | 150 ordres virtuels exécutés | `regle_maker_2026-12-14.md` |
 | Arbitrage entre les marchés 5 min et 15 min | 7 jours de collecte, au moins 30 occasions exécutables | `regle_arbitrage_5m_15m_2026-12-14.md` |
 | Côtés à 0,10-0,30 la veille, en temps réel, avec le volume et le prix vendeur connus au moment du pari | 900 paris résolus (250 en météo) sur au moins 7 jours ; borne basse > 0 | `regle_calibration_temps_reel_2026-12-15.md` |
 | Les récompenses de liquidité paient-elles plus que les pertes ? (simulation, 120 marchés) | 5 jours complets d'enregistrement | `regle_recompenses_2026-12-15.md` |
+| Prévisions météo d'ensemble publiques contre marchés « température maximale », en temps réel (paramètres ajustés une seule fois, à partir du 21/12/2026) | 250 paris sur au moins 8 dates ; borne basse > 0 et les deux moitiés positives | `regle_meteo_2026-12-15.md` |
 
 Les règles de calibration historique et des récompenses ont été publiées avant tout calcul de résultat. Celle du test
 en temps réel a été écrite avant toute observation.
 
 Règle du test principal, fixée d'avance : acheter le côté favori à t = 14 min si son prix est dans [0,65 ; 0,92], frais
-`0,01 × p × (1-p)`. La piste est abandonnée si, à environ 150 trades, la borne basse de l'IC95 avec 2 c de spread ne
-reste pas au-dessus de 0.
+`0,01 × p × (1-p)`. La piste est abandonnée si, à environ 450 trades, la borne basse de l'IC95 avec 2 c de spread ne
+reste pas au-dessus de 0. Le seuil était de 150 trades à l'origine. Il a été relevé le 15/12/2026, alors que 12 trades
+hors échantillon seulement étaient observés : 150 trades ne détectent qu'un gain net d'environ 5 c, 450 à partir de 3-4 c.
 
 ## Non testé
 
@@ -103,6 +109,10 @@ prix ne remonte qu'à environ 7 jours.
 | `python calibration_marches.py all` | calibration des prix par catégorie (long, reprend après une coupure) |
 | `python calibration_diag_volume.py` | contrôle du biais lié au filtre de volume (après la commande précédente) |
 | `python calibration_temps_reel.py record` puis `python calibration_temps_reel.py analyze` | le même pari, en temps réel |
+| `python favori_historique.py download` puis `python favori_historique.py analyze` | favori SOL 15m sur l'historique des échanges |
+| `python historique_maker_arbitrage.py download`, puis `... maker` et `... arbitrage` | maker et arbitrage 5 min / 15 min sur l'historique des échanges (carnet reconstruit à partir des échanges) |
+| `python meteo_backtest.py download` puis `python meteo_backtest.py analyze` | météo : prévisions passées contre prix passés |
+| `python meteo_temps_reel.py record` (puis `fit` à partir du 21/12, puis `analyze`) | météo : le même test en temps réel (prévisions Open-Meteo, CC BY 4.0) |
 | `python recorder_recompenses.py` | enregistre les carnets des marchés récompensés (script d'analyse à venir) |
 
 Les adresses de portefeuilles sont remplacées par une empreinte dans les fichiers écrits. C'est une pseudonymisation,
