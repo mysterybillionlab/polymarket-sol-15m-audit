@@ -40,9 +40,12 @@ dépôt. Leur antériorité ne peut donc pas être vérifiée par l'historique g
 | Acheter le favori à 14 min, semaine de réglage | n=84, +10,5 c [+3,8 ; +16,2] | biaisé : les seuils ont été choisis sur ces données |
 | Même règle sur BTC et ETH (2 c de spread) | n=166, -5,5 c [-12,1 ; +0,8] | pas répliqué |
 | Même règle sur SOL, 67 jours avant la semaine de réglage (prix à 14 min reconstruit à partir des échanges) | n=844, +1,1 c, borne basse -1,3 c | non confirmé : piste abandonnée ([détail](resultat_favori_historique_2026-12-15.md)) |
-| Prévisions météo publiques contre prix des marchés « température maximale » (51 jours, 1 147 paris) | -5,0 c, borne basse -7,7 c | perdant : abandon ([détail](resultat_meteo_backtest_2026-12-15.md)) |
+| Prévisions météo publiques contre prix des marchés « température maximale » (1 147 paris sur la période de confirmation d'un backtest de 51 jours) | -5,0 c, borne basse -7,7 c | perdant : abandon ([détail](resultat_meteo_backtest_2026-12-15.md)) |
 | Favori en ordre passif (maker) à 14 min, carnet reconstruit à partir des échanges (67 jours) | 145 exécutions, -14,4 c, borne basse -22 c | perdant (sélection adverse) : abandon ([détail](resultat_maker_historique_2026-12-15.md)) |
 | Arbitrage entre marchés 5 min et 15 min SOL, prix d'échanges réels (67 jours) | 34 occasions, +0,44 $ par paire, borne basse +0,27 $ | critère rempli mais environ 1,5 $ par jour au mieux et jambes non simulées : en attente du test en direct ([détail](resultat_arbitrage_historique_2026-12-15.md)) |
+| Favori à 14 min sur BTC et ETH, 67 jours d'échanges reconstruits (2 c de spread) | BTC n=878, -1,2 c, borne basse -3,7 c ; ETH n=849, +0,2 c, borne basse -2,3 c | non confirmé : abandon ([détail](resultat_btc_eth_historique_2026-12-17.md)) |
+| Ordre maker au bid sur BTC et ETH, 67 jours (carnet reconstruit à partir des échanges) | BTC 237 exécutions, -10,5 c, borne basse -16,5 c ; ETH 237 exécutions, -4,7 c, borne basse -10,2 c | perdant (sélection adverse) : abandon ([détail](resultat_btc_eth_historique_2026-12-17.md)) |
+| Arbitrage entre marchés 5 min et 15 min sur BTC et ETH, prix d'échanges réels (67 jours) | BTC 84 occasions, +0,26 $ par paire, borne basse +0,18 $ ; ETH 46, +0,28 $, borne basse +0,16 $ | critère rempli sur le papier, mais un premier regard sur les vrais carnets en direct (3 occasions, +0,006 $ par paire) est bien plus bas : les prix des échanges avaient déjà été pris. En attente du test en direct ([détail](resultat_btc_eth_historique_2026-12-17.md)) |
 | Délai de réaction de Polymarket à un saut Binance | médiane 86 ms (61 sauts) | trop court pour être exploité depuis un PC |
 | Meilleurs portefeuilles sur 4 jours, suivis 3 jours | 5 sur 10 encore gagnants | pas démontré |
 | Types de stratégie, hors échantillon | aucun type avec un intervalle au-dessus de 0 | pas démontré |
@@ -110,6 +113,8 @@ prix ne remonte qu'à environ 7 jours.
 | `python calibration_diag_volume.py` | contrôle du biais lié au filtre de volume (après la commande précédente) |
 | `python calibration_temps_reel.py record` puis `python calibration_temps_reel.py analyze` | le même pari, en temps réel |
 | `python favori_historique.py download` puis `python favori_historique.py analyze` | favori SOL 15m sur l'historique des échanges |
+| `python replication_btc_eth_historique.py download` puis `... analyze` | les trois règles rejouées sur BTC et ETH (frais lus marché par marché) |
+| `python extra_arbitrage_delai_2026-12-17.py` | exploratoire : l'arbitrage survit-il à un délai entre les deux jambes ? |
 | `python historique_maker_arbitrage.py download`, puis `... maker` et `... arbitrage` | maker et arbitrage 5 min / 15 min sur l'historique des échanges (carnet reconstruit à partir des échanges) |
 | `python meteo_backtest.py download` puis `python meteo_backtest.py analyze` | météo : prévisions passées contre prix passés |
 | `python meteo_temps_reel.py record` (puis `fit` à partir du 21/12, puis `analyze`) | météo : le même test en temps réel (prévisions Open-Meteo, CC BY 4.0) |

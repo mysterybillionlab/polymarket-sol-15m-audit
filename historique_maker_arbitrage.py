@@ -65,7 +65,9 @@ async def download_markets(session, pacer, slug_prefix, ts_list, offset, keep, p
                         return
                     trades = [[int(x["timestamp"]), int(x["outcome_index"]), x["side"], float(x["price"]), float(x["size"])]
                               for x in rows if ts + keep[0] <= int(x["timestamp"]) <= ts + keep[1]]
-                    rec = {"ts": ts, "winner": int(np.argmax(prices)), "n_all": len(rows), "trades": trades}
+                    fs = m.get("feeSchedule") or {}
+                    rec = {"ts": ts, "winner": int(np.argmax(prices)), "n_all": len(rows), "trades": trades,
+                           "fee": [fs.get("rate"), fs.get("exponent")]}
             async with lock:
                 f.write(json.dumps(rec) + "\n")
                 f.flush()
@@ -97,9 +99,9 @@ async def download_markets(session, pacer, slug_prefix, ts_list, offset, keep, p
     log(f"[{tag}] terminé | {dict(stats)}")
 
 
-async def download_strikes(session, ts_list):
+async def download_strikes(session, ts_list, symbol="SOLUSDT", path=None):
     """K15 = moyenne des 60 clôtures 1 s avant ts ; K5 = idem avant ts+600 (même calcul que arb_5m15m.twap_before)."""
-    path = OUT / "strikes.jsonl"
+    path = path or OUT / "strikes.jsonl"
     done = {r["ts"] for r in fh.read_jsonl(path)}
     todo = [ts for ts in ts_list if ts not in done]
     log(f"[strikes] à télécharger : {len(todo)} (déjà faits : {len(done)})")
@@ -114,7 +116,7 @@ async def download_strikes(session, ts_list):
                     ts = queue.get_nowait()
                 except asyncio.QueueEmpty:
                     return
-                k = await cm.get_json(session, pacer, BINANCE, {"symbol": "SOLUSDT", "interval": "1s", "limit": 1000,
+                k = await cm.get_json(session, pacer, BINANCE, {"symbol": symbol, "interval": "1s", "limit": 1000,
                                                                 "startTime": (ts - 60) * 1000, "endTime": (ts + 600) * 1000 - 1})
                 if k is None:
                     stats["échecs (repris au prochain lancement)"] += 1

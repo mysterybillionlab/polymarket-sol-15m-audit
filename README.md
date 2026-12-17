@@ -35,9 +35,12 @@ Known limitation: the pre-registration rules for completed tests were written an
 | Buy the favorite at 14 min, calibration week | n=84, +10.5c [+3.8; +16.2] | biased: thresholds were selected on this sample |
 | Same rule on BTC and ETH (2c spread) | n=166, -5.5c [-12.1; +0.8] | failed to replicate |
 | Same rule on SOL, 67 days before the calibration week (14-min price rebuilt from individual trades) | n=844, +1.1c, CI lower bound -1.3c | unconfirmed: lead abandoned ([details](resultat_favori_historique_2026-12-15.md)) |
-| Public weather forecasts vs. prices of "highest temperature" markets (51 days, 1,147 bets) | -5.0c, CI lower bound -7.7c | losing: abandoned ([details](resultat_meteo_backtest_2026-12-15.md)) |
+| Public weather forecasts vs. prices of "highest temperature" markets (1,147 bets in the confirmation period of a 51-day backtest) | -5.0c, CI lower bound -7.7c | losing: abandoned ([details](resultat_meteo_backtest_2026-12-15.md)) |
 | Favorite via passive (maker) order at 14 min, order book rebuilt from trades (67 days) | 145 fills, -14.4c, CI lower bound -22c | losing (adverse selection): abandoned ([details](resultat_maker_historique_2026-12-15.md)) |
 | Arbitrage between SOL 5-min and 15-min markets, real trade prices (67 days) | 34 opportunities, +$0.44 per pair, CI lower bound +$0.27 | criterion met, but about $1.5/day at best and the two legs are not simulated: awaiting the live test ([details](resultat_arbitrage_historique_2026-12-15.md)) |
+| Favorite at 14 min on BTC and ETH, 67 days of rebuilt trades (2c spread) | BTC n=878, -1.2c, CI lower bound -3.7c; ETH n=849, +0.2c, CI lower bound -2.3c | unconfirmed: abandoned ([details](resultat_btc_eth_historique_2026-12-17.md)) |
+| Maker order at the bid on BTC and ETH, 67 days (order book rebuilt from trades) | BTC 237 fills, -10.5c, CI lower bound -16.5c; ETH 237 fills, -4.7c, CI lower bound -10.2c | losing (adverse selection): abandoned ([details](resultat_btc_eth_historique_2026-12-17.md)) |
+| Arbitrage between 5-min and 15-min markets on BTC and ETH, real trade prices (67 days) | BTC 84 opportunities, +$0.26 per pair, CI lower bound +$0.18; ETH 46, +$0.28, lower bound +$0.16 | criterion met on paper, but a first look at the live order books (3 opportunities, +$0.006 per pair) is far lower: trade prices were already taken. Awaiting the live test ([details](resultat_btc_eth_historique_2026-12-17.md)) |
 | Polymarket reaction lag to a Binance price jump | median 86 ms (61 jumps) | too short to exploit from a standard PC |
 | Top wallets over 4 days, tracked over next 3 days | 5 out of 10 still profitable | not demonstrated |
 | Strategy archetypes, out-of-sample | no archetype with CI lower bound > 0 | not demonstrated |
@@ -97,6 +100,8 @@ Python 3.12, `pip install -r requirements.txt`. Run commands from the repository
 | `python calibration_temps_reel.py record` then `python calibration_temps_reel.py analyze` | Live forward-test of the calibration bet |
 | `python favori_historique.py download` then `python favori_historique.py analyze` | SOL 15-min favorite rule on historical individual trades |
 | `python historique_maker_arbitrage.py download`, then `... maker` and `... arbitrage` | Maker and 5-min/15-min arbitrage rules on historical trades (order book rebuilt from trades) |
+| `python replication_btc_eth_historique.py download` then `... analyze` | The three rules replayed on BTC and ETH (per-market fees) |
+| `python extra_arbitrage_delai_2026-12-17.py` | Exploratory: does the arbitrage survive a delay between the two legs? |
 | `python meteo_backtest.py download` then `python meteo_backtest.py analyze` | Weather: past forecasts vs. past market prices |
 | `python meteo_temps_reel.py record` (then `fit` from 2026-12-21, then `analyze`) | Weather: the same test live (Open-Meteo forecasts, CC BY 4.0) |
 | `python recorder_recompenses.py` | Records order books on liquidity-reward markets (analysis script upcoming) |
